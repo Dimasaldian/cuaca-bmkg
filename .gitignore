@@ -1,0 +1,24 @@
+# Binary hasil kompilasi Go
+cuaca-bmkg-go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# File test dan coverage Go
+*.test
+*.out
+
+# File lingkungan & log
+.env
+*.log
+
+# Editor / IDE & sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# File panduan lokal (agar tidak ikut terunggah ke repositori publik)
+PanduanProyekGoBMKGDockerCachyOSv3.pdf
