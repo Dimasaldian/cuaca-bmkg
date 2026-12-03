@@ -4,16 +4,6 @@ Aplikasi web sederhana untuk mengecek prakiraan cuaca 3 harian (per 3 jam) tingk
 
 Semua proses validasi kode wilayah, perhitungan rata-rata suhu, sampai caching 10 menit dikerjakan di server Go, jadi browser tinggal memanggil endpoint JSON lokal saja.
 
-## Identitas & Tautan Pengumpulan
-
-- **Nama:** [Nama Mahasiswa]
-- **NIM:** [NIM]
-- **Kelas:** [Kelas]
-- **Repositori GitHub:** [Link Repositori GitHub]
-- **Video Demo (Google Drive):** [Link Video Google Drive]
-
----
-
 ## Fitur Utama
 
 - Pilih wilayah cepat lewat dropdown atau ketik manual kode wilayah tingkat IV (`adm4`, format `XX.XX.XX.XXXX`), misalnya `18.71.13.1001` (Sumber Rejo, Kemiling, Bandar Lampung).
@@ -21,31 +11,6 @@ Semua proses validasi kode wilayah, perhitungan rata-rata suhu, sampai caching 1
 - **In-memory cache selama 10 menit** di Go supaya tidak boros memanggil API BMKG (mengingat batas aksesnya 60 request/menit per IP).
 - Simpan hingga **10 riwayat pencarian terakhir** selama server berjalan.
 - Penanganan error yang jelas dengan respons JSON terstruktur (`400`, `404`, `502`, dan `500` lewat `RecoveryMiddleware`).
-
----
-
-## Struktur Folder
-
-```text
-cuaca-bmkg-go/
-├── main.go               # Entry point & menjalankan HTTP server di port 8080
-├── models/
-│   └── weather.go        # Struct model, Struct Embedding, loop, operator, dan switch
-├── services/
-│   ├── provider.go       # Interface WeatherProvider (Polymorphism) + MockClient
-│   ├── bmkg.go           # Klien HTTP ke API BMKG, validasi adm4, timeout 5 detik
-│   └── cache.go          # CacheStore (Encapsulation), map cache & slice riwayat
-├── handlers/
-│   └── weather.go        # Endpoint /api/* dan RecoveryMiddleware (defer/recover)
-├── web/
-│   ├── index.html        # Halaman utama & atribusi BMKG
-│   ├── style.css         # Tampilan responsif
-│   └── app.js            # Fetch API lokal dengan try-catch
-├── Dockerfile            # Multi-stage build (golang:1.22-alpine -> alpine:latest)
-├── docker-compose.yml    # Konfigurasi Docker Compose
-├── go.mod
-└── README.md
-```
 
 ---
 
@@ -81,7 +46,7 @@ Beberapa konsep dasar Go dan OOP idiomatik yang diterapkan di kode ini:
 
 ## Cara Menjalankan
 
-### 1. Pakai Docker (Disarankan)
+### 1. Menggunakan docker
 
 Pastikan Docker Engine sudah aktif (`sudo systemctl enable --now docker.service`), lalu jalankan dari folder proyek:
 
