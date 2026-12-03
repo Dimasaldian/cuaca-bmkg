@@ -1,0 +1,13 @@
+services:
+  cuaca-bmkg-go:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cuaca-bmkg-go:latest
+    container_name: cuaca-bmkg-go
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - TZ=Asia/Jakarta
+    restart: unless-stopped

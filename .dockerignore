@@ -1,0 +1,21 @@
+# Abaikan metadata Git dan file lokal agar build context Docker tetap ringan
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+README.md
+
+# Abaikan dokumen panduan lokal & file IDE
+*.pdf
+.vscode
+.idea
+.DS_Store
+
+# Abaikan binary lokal, log, dan file environment
+cuaca-bmkg-go
+*.exe
+*.test
+*.out
+*.log
+.env
