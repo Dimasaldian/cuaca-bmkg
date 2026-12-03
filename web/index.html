@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prakiraan Cuaca BMKG — Go Backend</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Pemantau Prakiraan Cuaca 3 Harian</h1>
+      <p class="subtitle">
+        Server lokal Go (Backend-for-Frontend) dengan cache 10 menit &amp; Data Prakiraan Cuaca Terbuka BMKG
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Panel Pencarian Wilayah -->
+    <section class="card search-card">
+      <form id="weather-form" class="search-form" novalidate>
+        <div class="field-group">
+          <label for="region-select">Pilih Wilayah Cepat</label>
+          <select id="region-select">
+            <option value="">-- Pilih Kelurahan / Desa --</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="adm4-input">Atau Masukkan Kode ADM4</label>
+          <input
+            type="text"
+            id="adm4-input"
+            name="adm4"
+            placeholder="Contoh: 18.71.13.1001"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="action-group">
+          <button type="submit" id="submit-btn" class="btn-primary">Cek Cuaca</button>
+        </div>
+      </form>
+      <p class="hint">
+        Format kode wilayah tingkat IV: <code>XX.XX.XX.XXXX</code> (contoh: <code>18.71.13.1001</code> untuk Sumber Rejo, Kemiling, Bandar Lampung).
+      </p>
+    </section>
+
+    <!-- Status Loading -->
+    <section id="loading-box" class="status-box loading-box hidden" aria-live="polite">
+      Mengambil data prakiraan cuaca dari server lokal Go...
+    </section>
+
+    <!-- Status Error -->
+    <section id="error-box" class="status-box error-box hidden" role="alert">
+      <div class="error-content">
+        <strong id="error-title">Terjadi Kesalahan</strong>
+        <p id="error-message"></p>
+      </div>
+      <button type="button" id="retry-btn" class="btn-secondary hidden">Coba Lagi</button>
+    </section>
+
+    <!-- Ringkasan Cuaca -->
+    <section id="summary-section" class="card summary-card hidden">
+      <div class="summary-header">
+        <div>
+          <h2 id="location-title">-</h2>
+          <p id="location-meta" class="meta-text">-</p>
+        </div>
+        <div class="badges">
+          <span id="cache-badge" class="badge">-</span>
+          <span id="category-badge" class="badge">-</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">Rata-rata Suhu</span>
+          <strong id="stat-avg" class="stat-value">-</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Suhu Minimum</span>
+          <strong id="stat-min" class="stat-value">-</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Suhu Maksimum</span>
+          <strong id="stat-max" class="stat-value">-</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Total Slot (3 Jam)</span>
+          <strong id="stat-slots" class="stat-value">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Prakiraan 3 Harian -->
+    <section id="forecast-section" class="hidden">
+      <div class="section-heading">
+        <h3>Detail Prakiraan Per 3 Jam</h3>
+        <span id="fetched-at" class="meta-text"></span>
+      </div>
+      <div id="forecast-grid" class="forecast-grid"></div>
+    </section>
+
+    <!-- Riwayat Pencarian Terakhir -->
+    <section class="card history-card">
+      <h3>Riwayat Pencarian Terakhir (Maks. 10)</h3>
+      <div id="history-list" class="history-list">
+        <span class="meta-text">Belum ada riwayat pencarian.</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Atribusi Wajib BMKG -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        Sumber Data: <strong>BMKG (Badan Meteorologi, Klimatologi, dan Geofisika)</strong> —
+        <a href="https://data.bmkg.go.id/prakiraan-cuaca/" target="_blank" rel="noopener noreferrer">
+          Data Prakiraan Cuaca Terbuka BMKG
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
