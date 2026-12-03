@@ -5,8 +5,6 @@ import (
 	"strings"
 )
 
-// LocationInfo menyimpan metadata wilayah administratif tingkat IV (kelurahan/desa).
-// Struct ini akan di-embed ke dalam WeatherReport sebagai penerapan Struct Embedding (OOP di Go).
 type LocationInfo struct {
 	ADM4      string `json:"adm4"`
 	Desa      string `json:"desa"`
@@ -16,8 +14,6 @@ type LocationInfo struct {
 	Timezone  string `json:"timezone"`
 }
 
-// LabelWilayah memformat alamat lengkap wilayah menjadi satu teks yang rapi.
-// Karena LocationInfo di-embed di WeatherReport, method ini otomatis dapat dipanggil langsung dari WeatherReport.
 func (l LocationInfo) LabelWilayah() string {
 	bagian := []string{}
 	if l.Desa != "" {
@@ -39,21 +35,18 @@ func (l LocationInfo) LabelWilayah() string {
 	return strings.Join(bagian, ", ")
 }
 
-// ForecastItem merepresentasikan satu slot prakiraan cuaca per 3 jam dari API BMKG.
-// Menggunakan berbagai tipe data dasar: string, float64, dan int.
 type ForecastItem struct {
-	LocalDatetime string  `json:"local_datetime"` // Waktu lokal (string)
-	T             float64 `json:"t"`              // Suhu udara dalam °C (float64)
-	HU            int     `json:"hu"`             // Kelembapan udara dalam % (int)
-	WeatherDesc   string  `json:"weather_desc"`   // Deskripsi cuaca berbahasa Indonesia (string)
-	WS            float64 `json:"ws"`             // Kecepatan angin dalam km/jam (float64)
-	WD            string  `json:"wd"`             // Arah angin (string)
-	TCC           int     `json:"tcc"`            // Tutupan awan dalam % (int)
-	VSText        string  `json:"vs_text"`        // Jarak pandang dalam km (string)
-	Image         string  `json:"image"`          // URL ikon cuaca dari BMKG (string)
+	LocalDatetime string  `json:"local_datetime"`
+	T             float64 `json:"t"`
+	HU            int     `json:"hu"`
+	WeatherDesc   string  `json:"weather_desc"`
+	WS            float64 `json:"ws"`
+	WD            string  `json:"wd"`
+	TCC           int     `json:"tcc"`
+	VSText        string  `json:"vs_text"`
+	Image         string  `json:"image"`
 }
 
-// WeatherSummary menyimpan hasil perhitungan statistik suhu dari seluruh slot prakiraan.
 type WeatherSummary struct {
 	SuhuRataRata float64 `json:"suhu_rata_rata"`
 	SuhuMin      float64 `json:"suhu_min"`
@@ -62,33 +55,28 @@ type WeatherSummary struct {
 	TotalSlot    int     `json:"total_slot"`
 }
 
-// WeatherReport adalah struktur respons utama yang dikirim server Go ke browser.
-// Menerapkan Struct Embedding dengan menanamkan LocationInfo secara langsung.
+// WeatherReport meng-embed LocationInfo supaya field lokasi & LabelWilayah() bisa dipanggil langsung.
 type WeatherReport struct {
-	LocationInfo                // Struct Embedding: field & method LabelWilayah() langsung mewarisi ke WeatherReport
-	Ringkasan    WeatherSummary `json:"ringkasan"`
-	Prakiraan    []ForecastItem `json:"prakiraan"` // Slice daftar slot prakiraan 3 harian
-	FromCache    bool           `json:"from_cache"` // Tipe data bool penanda sumber data dari cache
-	DiambilPada  string         `json:"diambil_pada"`
-	SumberData   string         `json:"sumber_data"`
+	LocationInfo
+	Ringkasan   WeatherSummary `json:"ringkasan"`
+	Prakiraan   []ForecastItem `json:"prakiraan"`
+	FromCache   bool           `json:"from_cache"`
+	DiambilPada string         `json:"diambil_pada"`
+	SumberData  string         `json:"sumber_data"`
 }
 
-// RegionOption merepresentasikan satu pilihan wilayah pada dropdown frontend.
 type RegionOption struct {
 	ADM4    string `json:"adm4"`
 	Nama    string `json:"nama"`
 	Wilayah string `json:"wilayah"`
 }
 
-// HistoryItem menyimpan satu catatan riwayat pencarian wilayah.
 type HistoryItem struct {
 	ADM4        string `json:"adm4"`
 	Label       string `json:"label"`
 	DiaksesPada string `json:"diakses_pada"`
 }
 
-// HitungRingkasan mengolah seluruh slot prakiraan menggunakan perulangan for,
-// operator aritmatika (+, /), operator perbandingan (<, >, >=), dan percabangan switch.
 func (r *WeatherReport) HitungRingkasan() {
 	jumlahSlot := len(r.Prakiraan)
 	if jumlahSlot == 0 {
@@ -103,12 +91,8 @@ func (r *WeatherReport) HitungRingkasan() {
 	suhuMin := r.Prakiraan[0].T
 	suhuMax := r.Prakiraan[0].T
 
-	// Perulangan for untuk menelusuri seluruh slot prakiraan 3 harian
 	for _, item := range r.Prakiraan {
-		// Operator aritmatika (+) untuk menjumlahkan seluruh suhu
 		totalSuhu = totalSuhu + item.T
-
-		// Operator perbandingan (< dan >) untuk mencari suhu terendah dan tertinggi
 		if item.T < suhuMin {
 			suhuMin = item.T
 		}
@@ -117,11 +101,8 @@ func (r *WeatherReport) HitungRingkasan() {
 		}
 	}
 
-	// Operator aritmatika (/) untuk menghitung rata-rata suhu, dibulatkan 1 angka di belakang koma
-	rataRata := totalSuhu / float64(jumlahSlot)
-	rataRata = math.Round(rataRata*10) / 10
+	rataRata := math.Round((totalSuhu/float64(jumlahSlot))*10) / 10
 
-	// Percabangan switch dengan operator perbandingan (>=) untuk menentukan kategori suhu
 	var kategori string
 	switch {
 	case rataRata >= 30.0:
@@ -141,7 +122,6 @@ func (r *WeatherReport) HitungRingkasan() {
 	}
 }
 
-// DaftarWilayahDefault mengembalikan slice berisi kode adm4 terverifikasi untuk dropdown frontend.
 func DaftarWilayahDefault() []RegionOption {
 	return []RegionOption{
 		{

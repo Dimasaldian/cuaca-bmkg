@@ -26,7 +26,6 @@ const historyList = document.getElementById("history-list");
 
 let lastRequestedADM4 = "";
 
-// Memuat daftar wilayah dropdown dari endpoint GET /api/regions
 async function loadRegions() {
   try {
     const response = await fetch("/api/regions");
@@ -46,7 +45,6 @@ async function loadRegions() {
   }
 }
 
-// Memuat 10 riwayat pencarian terakhir dari endpoint GET /api/history
 async function loadHistory() {
   try {
     const response = await fetch("/api/history");
@@ -78,7 +76,6 @@ async function loadHistory() {
   }
 }
 
-// Mengambil prakiraan cuaca dari server Go menggunakan fetch() + try-catch
 async function fetchWeather(adm4) {
   lastRequestedADM4 = adm4;
   setLoading(true);
@@ -111,7 +108,6 @@ async function fetchWeather(adm4) {
   }
 }
 
-// Menampilkan ringkasan suhu dan kartu prakiraan per 3 jam ke halaman
 function renderWeather(data) {
   const lokasiLengkap = [data.desa, data.kecamatan, data.kotkab, data.provinsi]
     .filter(Boolean)
@@ -187,7 +183,6 @@ function hideWeatherResult() {
   forecastSection.classList.add("hidden");
 }
 
-// Saat dropdown diubah, otomatis isi input adm4 dan ambil data cuaca
 regionSelect.addEventListener("change", () => {
   if (regionSelect.value) {
     adm4Input.value = regionSelect.value;
@@ -195,7 +190,6 @@ regionSelect.addEventListener("change", () => {
   }
 });
 
-// Kirim request ke server Go tanpa memblokir input kosong agar status HTTP 400 terlihat di DevTools
 weatherForm.addEventListener("submit", (event) => {
   event.preventDefault();
   fetchWeather(adm4Input.value.trim());
@@ -205,6 +199,5 @@ retryBtn.addEventListener("click", () => {
   fetchWeather(lastRequestedADM4);
 });
 
-// Inisialisasi awal saat halaman dibuka
 loadRegions();
 loadHistory();

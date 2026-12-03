@@ -7,30 +7,23 @@ import (
 	"cuaca-bmkg-go/models"
 )
 
-// Definisi custom error standar agar handler HTTP dapat memetakan status 400, 404, dan 502 secara konsisten.
 var (
 	ErrInvalidADM4    = errors.New("format kode adm4 tidak valid, gunakan pola XX.XX.XX.XXXX")
 	ErrRegionNotFound = errors.New("data prakiraan cuaca untuk kode wilayah adm4 tersebut tidak ditemukan")
 	ErrUpstreamFailed = errors.New("gagal mengambil data dari server BMKG")
 )
 
-// WeatherProvider adalah interface sebagai penerapan Polymorphism di Go.
-// Handler HTTP cukup bergantung pada kontrak ini sehingga implementasinya mudah ditukar
-// antara BMKGClient (API asli) dan MockClient (uji offline).
+// WeatherProvider kontrak untuk mengambil prakiraan cuaca (bisa BMKGClient atau MockClient).
 type WeatherProvider interface {
 	GetForecast(adm4 string) (models.WeatherReport, error)
 }
 
-// MockClient adalah implementasi tiruan (offline) dari interface WeatherProvider.
-// Berguna untuk pengujian lokal tanpa perlu koneksi internet ke server BMKG.
 type MockClient struct{}
 
-// NewMockClient membuat instance baru MockClient.
 func NewMockClient() *MockClient {
 	return &MockClient{}
 }
 
-// GetForecast memenuhi kontrak interface WeatherProvider dengan data prakiraan simulasi.
 func (m *MockClient) GetForecast(adm4 string) (models.WeatherReport, error) {
 	if adm4 == "" {
 		return models.WeatherReport{}, ErrInvalidADM4

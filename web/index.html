@@ -17,7 +17,6 @@
   </header>
 
   <main class="container">
-    <!-- Panel Pencarian Wilayah -->
     <section class="card search-card">
       <form id="weather-form" class="search-form" novalidate>
         <div class="field-group">
@@ -47,12 +46,10 @@
       </p>
     </section>
 
-    <!-- Status Loading -->
     <section id="loading-box" class="status-box loading-box hidden" aria-live="polite">
       Mengambil data prakiraan cuaca dari server lokal Go...
     </section>
 
-    <!-- Status Error -->
     <section id="error-box" class="status-box error-box hidden" role="alert">
       <div class="error-content">
         <strong id="error-title">Terjadi Kesalahan</strong>
@@ -61,7 +58,6 @@
       <button type="button" id="retry-btn" class="btn-secondary hidden">Coba Lagi</button>
     </section>
 
-    <!-- Ringkasan Cuaca -->
     <section id="summary-section" class="card summary-card hidden">
       <div class="summary-header">
         <div>
@@ -94,7 +90,6 @@
       </div>
     </section>
 
-    <!-- Daftar Prakiraan 3 Harian -->
     <section id="forecast-section" class="hidden">
       <div class="section-heading">
         <h3>Detail Prakiraan Per 3 Jam</h3>
@@ -103,7 +98,6 @@
       <div id="forecast-grid" class="forecast-grid"></div>
     </section>
 
-    <!-- Riwayat Pencarian Terakhir -->
     <section class="card history-card">
       <h3>Riwayat Pencarian Terakhir (Maks. 10)</h3>
       <div id="history-list" class="history-list">
@@ -112,7 +106,6 @@
     </section>
   </main>
 
-  <!-- Atribusi Wajib BMKG -->
   <footer class="footer">
     <div class="container">
       <p>
